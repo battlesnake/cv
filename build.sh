@@ -2,6 +2,8 @@
 
 set -euo pipefail
 
+trap 'echo "Failed at $(caller) / ${LINENO}"' ERR
+
 mkdir -p build/
 
 pdflatex -interaction nonstopmode -output-directory build/ cv.tex </dev/null

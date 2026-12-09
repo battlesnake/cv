@@ -2,6 +2,8 @@
 
 set -euo pipefail
 
+trap 'echo "Failed at $(caller) / ${LINENO}"' ERR
+
 nopreview=1 ./build.sh
 
 declare -r out="cv_$(date -uIsec)_$(git rev-parse HEAD).pdf"
